@@ -196,3 +196,14 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Current Windows workspace verification (2026-12-08)
+
+| Check | Result |
+|---|---|
+| Local preparation | `prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21`: all 3 clips, 480 frames each, CFR 30, 3 anchors per clip; no manifest errors |
+| CVAT preflight | 29 checks, 0 FAIL, 1 WARN; CVAT 2.74.1 reachable, authentication and annotation formats pass; warning: project was tested against 2.75.x |
+| Per-member task plan | Dry-run for c1,c2,c3 lists 6 tasks (one state and one landmark task per clip); read-only CVAT check found all 6, jobs remain `in progress` |
+| Unit tests | `python -m pytest -q`: 84 passed, 1 skipped |
+| Offline rehearsal | `python -m dms_lab demo rehearse --mode offline`: PASS (synthetic fixture only) |
+| Windows test fix | HTML safety test now reads the UTF-8 report with an explicit encoding, avoiding a Windows default-code-page failure |
